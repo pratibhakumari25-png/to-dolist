@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>to To- Do -List</title>
+    <style>
+      body {
+        background-color: lightblue;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        
+      }
+
+      .container {
+        background: pink;
+        height: 500px;
+        width: 500px;
+        border-radius: 70px;
+        margin: 100px;
+        margin-left: 100px;
+        box-shadow: 3px 2px 8px black;
+      }
+
+      .header {
+        color: black;
+        padding: 10px;
+        text-align: center;
+        font-size: 1.7;
+        font-weight: 900;
+        border-bottom: 0.5px solid white;
+      }
+
+      .add {
+        background-color: green;
+        color: white;
+font-weight: bold;
+        margin: 2px;
+        padding: 9px;
+      }
+      .addtask {
+        text-align: center;
+        padding: 3px;
+        width: 400px;
+        margin: 40px;
+      }
+      #list {
+        list-style: none;
+        margin-top: 10px;
+        background-color: pink;
+        display: flex;
+        justify-content: space-around;
+      }
+      #inputtask {
+        margin: 2px;
+        padding: 9px;
+      }
+      ul {
+        list-style: none;
+        padding: 15px;
+      }
+
+      li {
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid rgb(150, 40, 40);
+        border-radius: 5px;
+        padding: 5px;
+        margin-bottom: 8px;
+      
+      }
+      button {
+        margin-left: 5px;
+        cursor: pointer;
+       color: violet;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <div class="container">
+      <div class="header"><h2>To-DO List</h2></div>
+
+      <div class="addtask">
+        <input type="text" id="inputtask" placeholder="Add a new tesk" />
+        <button class="add" onclick="addmore()">add</button>
+      </div>
+
+      <ul class="tasklist" id="tasklist"></ul>
+    </div>
+    <script>
+      
+      function addmore() {
+        let input = document.getElementById("inputtask");
+        let value = input.value
+
+        if (value == "") return alert("Add input") ;
+
+        let li = document.createElement("li");
+
+        
+        let span = document.createElement("span");
+        span.textContent = value;
+
+        
+        let editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+
+        editBtn.onclick = function () {
+          let newText = prompt("Edit task:", span.textContent);
+          if (newText) {
+            span.textContent = newText;
+          }
+        };
+
+        
+        let delBtn = document.createElement("button");
+        delBtn.textContent = "Delete";
+
+        delBtn.onclick = function () {
+          li.remove();
+        };
+
+        
+        li.appendChild(span);
+        li.appendChild(editBtn);
+        li.appendChild(delBtn);
+
+        document.getElementById("tasklist").appendChild(li);
+
+        input.value = "";
+      }
+    </script>
+  </body>
+</html>
